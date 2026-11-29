@@ -76,3 +76,36 @@ export function formatoCorto(fecha: ISODate): string {
   const [y, m, d] = fecha.split("-");
   return `${d}/${m}/${y}`;
 }
+
+/** Domingo de Pascua (calendario gregoriano, algoritmo de Meeus/Jones/Butcher). */
+export function pascua(anio: number): ISODate {
+  const a = anio % 19, b = Math.floor(anio / 100), c = anio % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${anio}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+}
+
+export type FeriadoMovil = "carnaval" | "turismo";
+
+/**
+ * Noches de Carnaval y de Semana de Turismo de un año (desde y hasta, inclusive).
+ * - Carnaval: del sábado anterior al martes de Carnaval (se sale el Miércoles de Ceniza).
+ * - Turismo: del sábado anterior a la semana hasta el sábado de Gloria (se sale el domingo de Pascua).
+ */
+export function feriadosMoviles(anio: number): Record<FeriadoMovil, { desde: ISODate; hasta: ISODate }> {
+  const p = pascua(anio);
+  return {
+    carnaval: { desde: sumarDias(p, -50), hasta: sumarDias(p, -47) },
+    turismo: { desde: sumarDias(p, -8), hasta: sumarDias(p, -1) },
+  };
+}
+
+/** ¿Esa noche cae en Carnaval o en Semana de Turismo? */
+export function feriadoMovil(noche: ISODate): FeriadoMovil | null {
+  const f = feriadosMoviles(Number(noche.slice(0, 4)));
+  for (const k of ["carnaval", "turismo"] as const) if (noche >= f[k].desde && noche <= f[k].hasta) return k;
+  return null;
+}
+

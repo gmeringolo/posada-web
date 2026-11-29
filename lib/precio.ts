@@ -1,4 +1,4 @@
-import { diaSemana, enRangoAnual, listaNoches, noches, type ISODate } from "./fechas";
+import { diaSemana, enRangoAnual, feriadoMovil, listaNoches, noches, type FeriadoMovil, type ISODate } from "./fechas";
 
 export type Moneda = "USD" | "UYU";
 export type Tipo = "1dorm" | "mostaza";
@@ -7,8 +7,10 @@ export type Tarifa = {
   tipo: Tipo;
   nombre: string; // "Enero", "Fin de año y enero"…
   fechas?: string; // texto opcional con las fechas, ej. "23/12 al 31/01"
-  desde: string; // "MM-DD", inclusive
+  desde: string; // "MM-DD", inclusive (no se usa si tiene `feriados`)
   hasta: string; // "MM-DD", inclusive (puede cruzar el año)
+  /** Tarifa de feriados móviles (Carnaval, Turismo): tiene prioridad sobre la del mes. */
+  feriados?: FeriadoMovil[];
   precioNoche: number;
   moneda: Moneda;
   minimoNoches?: number;
@@ -25,8 +27,38 @@ export type Promo = {
   noches: number;
   precioTotal: number;
   moneda: Moneda;
-  soloFinDeSemana: boolean; // entrada viernes, salida domingo
+  soloFinDeSemana: boolean; // entrada viernes, salida domingo (si no se indican `dias`)
+  /** Días de entrada y salida permitidos (0 domingo … 6 sábado), ej. [[5, 0], [6, 1]]. */
+  dias?: [number, number][];
+  /** true = no vale si alguna noche cae en Carnaval o Semana de Turismo. */
+  sinFeriados?: boolean;
 };
+
+/** Tarifa de una noche: primero la de feriados móviles, si corresponde; si no, la del período del año. */
+function tarifaDeNoche(noche: ISODate, delTipo: Tarifa[]): Tarifa | undefined {
+  const feriado = feriadoMovil(noche);
+  if (feriado) {
+    const especial = delTipo.find((t) => t.feriados?.includes(feriado));
+    if (especial) return especial;
+  }
+  return delTipo.find((t) => !t.feriados && enRangoAnual(noche, t.desde, t.hasta));
+}
+
+/** Promo que aplica a esa estadía (o null). Las promos pueden permitir menos noches que la estadía mínima. */
+export function promoQueAplica(tipo: Tipo, entrada: ISODate, salida: ISODate, promos: Promo[]): Promo | null {
+  const n = noches(entrada, salida);
+  if (!entrada || !salida || n <= 0) return null;
+  for (const p of promos.filter((p) => p.tipo === tipo)) {
+    if (n !== p.noches) continue;
+    const dias = p.dias ?? (p.soloFinDeSemana ? [[5, 0] as [number, number]] : null);
+    if (dias && !dias.some(([e, s]) => diaSemana(entrada) === e && diaSemana(salida) === s)) continue;
+    const lista = listaNoches(entrada, salida);
+    if (!lista.every((d) => enRangoAnual(d, p.desde, p.hasta))) continue;
+    if (p.sinFeriados && lista.some((d) => feriadoMovil(d))) continue;
+    return p;
+  }
+  return null;
+}
 
 export type TramoPrecio = { periodo: string; noches: number; precioNoche: number; subtotal: number };
 
@@ -53,30 +85,27 @@ export function calcularPrecio(
   if (!entrada || !salida || n <= 0) return { estado: "invalido", noches: Math.max(0, n) };
 
   const delTipo = tarifas.filter((t) => t.tipo === tipo);
+
+  // Promo (ej. fin de semana de 2 noches): va antes que la estadía mínima, porque puede permitir menos noches
+  const p = promoQueAplica(tipo, entrada, salida, promos);
+  if (p) {
+    return {
+      estado: "ok",
+      total: p.precioTotal,
+      moneda: p.moneda,
+      desglose: [{ periodo: p.nombre, noches: n, precioNoche: p.precioTotal / n, subtotal: p.precioTotal }],
+      promo: p.nombre,
+      noches: n,
+    };
+  }
+
   const minimo = Math.max(0, ...delTipo.map((t) => t.minimoNoches ?? 0));
   if (minimo > 0 && n < minimo) return { estado: "minimo", minimo, noches: n };
-
-  // Promo (ej. fin de semana de 2 noches, viernes a domingo)
-  for (const p of promos.filter((p) => p.tipo === tipo)) {
-    const coincideNoches = n === p.noches;
-    const finde = !p.soloFinDeSemana || (diaSemana(entrada) === 5 && diaSemana(salida) === 0);
-    const enRango = listaNoches(entrada, salida).every((d) => enRangoAnual(d, p.desde, p.hasta));
-    if (coincideNoches && finde && enRango) {
-      return {
-        estado: "ok",
-        total: p.precioTotal,
-        moneda: p.moneda,
-        desglose: [{ periodo: p.nombre, noches: n, precioNoche: p.precioTotal / n, subtotal: p.precioTotal }],
-        promo: p.nombre,
-        noches: n,
-      };
-    }
-  }
 
   const desglose: TramoPrecio[] = [];
   let moneda: Moneda | null = null;
   for (const noche of listaNoches(entrada, salida)) {
-    const t = delTipo.find((t) => enRangoAnual(noche, t.desde, t.hasta));
+    const t = tarifaDeNoche(noche, delTipo);
     if (!t) return { estado: "consultar", motivo: "sin-tarifa", noches: n };
     if (moneda && moneda !== t.moneda) return { estado: "consultar", motivo: "monedas-distintas", noches: n };
     moneda = t.moneda;
@@ -105,7 +134,7 @@ export function formatoPrecio(monto: number, moneda: Moneda): string {
  * para no mezclar monedas.
  */
 export function precioDesde(tipo: Tipo, tarifas: Tarifa[]): { precio: number; moneda: Moneda } | null {
-  const visibles = tarifas.filter((t) => t.tipo === tipo && !t.oculta);
+  const visibles = tarifas.filter((t) => t.tipo === tipo && !t.oculta && !t.feriados);
   const enDolares = visibles.filter((t) => t.moneda === "USD");
   const lista = enDolares.length ? enDolares : visibles;
   if (!lista.length) return null;

@@ -159,6 +159,8 @@ export const tarifas: Tarifa[] = [
   { tipo: "1dorm", nombre: "Enero", desde: "12-23", hasta: "01-31", precioNoche: 70, moneda: "USD", temporadaAlta: true },
   { tipo: "1dorm", nombre: "Febrero", desde: "02-01", hasta: "02-29", precioNoche: 60, moneda: "USD", temporadaAlta: true },
   { tipo: "1dorm", nombre: "Marzo a Nov.", desde: "03-01", hasta: "11-30", precioNoche: 50, moneda: "USD" },
+  // Carnaval y Semana de Turismo (fechas que cambian cada año; se calculan solas a partir de la Pascua)
+  { tipo: "1dorm", nombre: "Carnaval y Turismo", desde: "", hasta: "", feriados: ["carnaval", "turismo"], precioNoche: 60, moneda: "USD", oculta: true },
   // Casa Mostaza (mínimo 15 noches)
   // Diciembre: se cotiza en Disponibilidad pero no se muestra en Tarifas (oculta)
   { tipo: "mostaza", nombre: "Diciembre", desde: "12-01", hasta: "12-22", precioNoche: 80, moneda: "USD", minimoNoches: 15, oculta: true },
@@ -169,10 +171,11 @@ export const tarifas: Tarifa[] = [
 ];
 
 /** Estadía mínima (en noches) de cada tipo de casa. */
-export const minimoNoches: Record<TipoCasa, number> = { "1dorm": 2, mostaza: 15 };
+export const minimoNoches: Record<TipoCasa, number> = { "1dorm": 3, mostaza: 15 };
 
 export const promos: Promo[] = [
-  // Fin de semana de viernes a domingo en temporada baja, del 1 de marzo al 30 de noviembre
+  // Fin de semana de 2 noches en temporada baja (1 de marzo al 30 de noviembre): viernes a domingo o sábado a lunes.
+  // Es la única forma de reservar menos de 3 noches. No vale en Carnaval ni en Semana de Turismo.
   {
     tipo: "1dorm",
     nombre: "Promo fin de semana",
@@ -182,6 +185,11 @@ export const promos: Promo[] = [
     precioTotal: 4500,
     moneda: "UYU",
     soloFinDeSemana: true,
+    dias: [
+      [5, 0], // viernes a domingo
+      [6, 1], // sábado a lunes
+    ],
+    sinFeriados: true,
   },
 ];
 
@@ -312,7 +320,7 @@ export const preguntasFrecuentes: { pregunta: string; respuesta: string }[] = [
   {
     pregunta: "¿Alquilan fuera de temporada?",
     respuesta:
-      "Sí, estamos abiertos todo el año. En temporada baja (marzo a noviembre), en las casas de 1 dormitorio la noche entre semana sale US$ 50 y el fin de semana de viernes a domingo $ 4.500, con late check-out sujeto a disponibilidad. La casa Mostaza sale US$ 80 la noche (mínimo 15 noches).",
+      "Sí, estamos abiertos todo el año. En temporada baja (marzo a noviembre), en las casas de 1 dormitorio la noche sale US$ 50 (mínimo 3 noches) y tenemos una promo de fin de semana: 2 noches por $ 4.500, de viernes a domingo o de sábado a lunes, con late check-out sujeto a disponibilidad. En Carnaval y Semana de Turismo la noche sale US$ 60. La casa Mostaza sale US$ 80 la noche (mínimo 15 noches).",
   },
   { pregunta: "¿Hay estacionamiento?", respuesta: "Sí, se puede estacionar al frente del complejo, junto a la portera." },
   {

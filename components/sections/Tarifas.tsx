@@ -37,6 +37,10 @@ function BotonDisponibilidad({ tipo }: { tipo: TipoCasa }) {
 function Bloque({ tipo, foto }: { tipo: TipoCasa; foto: string }) {
   const t = tiposDeCasa[tipo];
   const lista = tarifas.filter((x) => x.tipo === tipo && !x.oculta);
+  // Tarifas de Carnaval y Turismo (fechas móviles: no van en la grilla de meses)
+  const feriados = tarifas.filter((x) => x.tipo === tipo && x.feriados);
+  // Promo que permite menos noches que la estadía mínima
+  const promoCorta = promos.find((p) => p.tipo === tipo && p.noches < minimoNoches[tipo]);
   const colores = casas.filter((c) => c.tipo === tipo);
   if (!lista.length) return null;
   const columnas = lista.length >= 4 ? "sm:grid-cols-4" : lista.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
@@ -88,7 +92,13 @@ function Bloque({ tipo, foto }: { tipo: TipoCasa; foto: string }) {
         <p className="mt-4 flex items-center justify-center gap-2 text-sm font-bold text-primary-900">
           <CalendarRange className="size-5 shrink-0 text-accent-hover" aria-hidden="true" />
           Estadía mínima: {minimoNoches[tipo]} noches
+          {promoCorta && <span className="font-semibold text-muted">({promoCorta.noches} con la promo de fin de semana)</span>}
         </p>
+        {feriados.map((f) => (
+          <p key={f.nombre} className="mt-1 text-center text-sm text-muted">
+            {f.nombre}: <b className="text-primary-900">{formatoPrecio(f.precioNoche, f.moneda)}</b> por noche
+          </p>
+        ))}
         <div className="mt-3">
           <BotonDisponibilidad tipo={tipo} />
         </div>
@@ -142,8 +152,8 @@ export function PromosYCondiciones() {
                 <p className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-[0.65rem] sm:text-xs font-extrabold tracking-wider text-white uppercase">
                   <Sparkles className="size-3.5" aria-hidden="true" /> Temporada baja
                 </p>
-                <p className="mt-1.5 text-xs font-bold">Marzo a noviembre</p>
-                <p className="mt-3 text-base font-bold sm:text-lg">Viernes a domingo · {promo.noches} noches</p>
+                <p className="mt-1.5 text-xs font-bold">Marzo a noviembre · sin Carnaval ni Turismo</p>
+                <p className="mt-3 text-base font-bold sm:text-lg">Viernes a domingo o sábado a lunes · {promo.noches} noches</p>
                 <p className="text-4xl font-extrabold sm:text-5xl">{formatoPrecio(promo.precioTotal, promo.moneda)}</p>
                 <p className="mt-1 text-xs font-semibold sm:text-sm">Válido para casas de 1 dormitorio.
                   <br />
@@ -151,7 +161,7 @@ export function PromosYCondiciones() {
                 </p>
                 <LinkWhatsApp
                   ubicacion="tarifas-promo"
-                  mensaje={`Hola! Quiero consultar por la ${promo.nombre} (viernes a domingo, ${promo.noches} noches). Fechas: …`}
+                  mensaje={`Hola! Quiero consultar por la ${promo.nombre} (${promo.noches} noches, viernes a domingo o sábado a lunes). Fechas: …`}
                   variante="primario"
                   className="mt-5"
                 >

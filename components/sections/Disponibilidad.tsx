@@ -8,7 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 import { enviarFormularioNetlify, MENSAJE_ERROR_ENVIO } from "@/lib/formularios";
 import { casasLibres, fechasLibresCercanas, nochesSinLugar, obtenerReservas, solicitarReserva, type Reserva, type ResultadoPedido } from "@/lib/disponibilidad";
 import { formatoCorto, formatoLargo, hoyISO, noches as contarNoches, sumarDias, type ISODate } from "@/lib/fechas";
-import { calcularPrecio, formatoPrecio, textoDesglose, type ResultadoPrecio } from "@/lib/precio";
+import { calcularPrecio, formatoPrecio, promoQueAplica, textoDesglose, type ResultadoPrecio } from "@/lib/precio";
 import { TituloSeccion } from "@/components/ui/TituloSeccion";
 import { Boton } from "@/components/ui/Boton";
 import { LinkWhatsApp } from "@/components/ui/LinkWhatsApp";
@@ -59,11 +59,19 @@ function TarjetaResultado({
   const total = tipo === "1dorm" ? 3 : 1;
   const libres = carga === "ok" ? casasLibres(tipo, entrada, salida, reservas) : [];
   const minimo = minimoNoches[tipo];
-  const bajoMinimo = n < minimo;
+  // La promo de fin de semana permite menos noches que la estadía mínima
+  const bajoMinimo = n < minimo && !promoQueAplica(tipo, entrada, salida, promos);
+  const promoCorta = promos.find((p) => p.tipo === tipo && p.noches < minimo);
   const hayLugar = carga === "ok" && libres.length > 0 && !bajoMinimo;
   const sugerencias =
     carga === "ok" && !bajoMinimo && libres.length === 0 ? fechasLibresCercanas(tipo, entrada, n, reservas, { minimo: hoy }) : [];
   const colores = casas.filter((c) => c.tipo === tipo);
+
+  // Aclaración: estadías cortas solo con la promo de fin de semana
+  const avisoPromo =
+    bajoMinimo && promoCorta && n === promoCorta.noches
+      ? `${promoCorta.noches} noches solo con la promo de fin de semana: de viernes a domingo o de sábado a lunes, de marzo a noviembre (salvo Carnaval y Turismo).`
+      : null;
 
   let estado: { icono: typeof CircleCheck; texto: string; clase: string };
   if (bajoMinimo)
@@ -100,6 +108,7 @@ function TarjetaResultado({
       </p>
 
       {tipo === "1dorm" && hayLugar && <p className="mt-1 text-sm text-muted">Libres: {nombresCasas(libres)}</p>}
+      {avisoPromo && <p className="mt-1 text-sm text-muted">{avisoPromo}</p>}
 
       {!bajoMinimo && (carga !== "ok" || libres.length > 0) && (
         <div className="mt-4 rounded-2xl bg-sand p-4">
