@@ -25,7 +25,7 @@ export function LaZona() {
 
           {/* Texto sobre el balneario: dos columnas alineadas con las tarjetas */}
           {zona.texto.length > 0 && (
-            <div className="grid gap-3 text-muted sm:col-span-2 sm:grid-cols-2 sm:gap-4 lg:col-span-3 lg:gap-6">
+            <div className="grid gap-3 text-muted sm:col-span-2 lg:col-span-3 lg:grid-cols-2 lg:gap-12">
               {zona.texto.map((t) => (
                 <p key={t}>{t}</p>
               ))}
