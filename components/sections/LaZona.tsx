@@ -76,6 +76,14 @@ export function LaZona() {
           </div>
         </div>
 
+        {zona.texto.length > 0 && (
+          <div className="mx-auto mt-8 max-w-3xl space-y-3 text-center text-[1.05rem] text-muted">
+            {zona.texto.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </div>
+        )}
+
         {zona.queHacer.length > 0 && (
           <div className="mt-14">
             <h3 className="mb-6 text-center text-2xl sm:text-3xl">Qué hacer cerca</h3>

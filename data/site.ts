@@ -266,7 +266,12 @@ export const calificaciones: Record<"google" | "airbnb", { promedio: number; can
 
 export const zona = {
   intro:
-    "Bello Horizonte es un balneario tranquilo de la Costa de Oro, sobre la Ruta Interbalnearia. Calles arboladas, playas amplias y silencio: ideal para descansar a menos de una hora de Montevideo.",
+    "Bello Horizonte es un balneario tranquilo de la Costa de Oro, en Canelones, sobre el kilómetro 57 de la Ruta Interbalnearia. Tiene calles arboladas, poco tránsito y una playa amplia a la que se baja por una pasarela de madera entre los médanos. Es ideal para descansar sin alejarse demasiado: está a una hora de Montevideo, a 35 minutos del Aeropuerto de Carrasco y a unos 15 minutos de Atlántida.",
+  // Texto debajo de las tarjetas (un párrafo por elemento)
+  texto: [
+    "En el barrio tenés todo lo necesario para la estadía: almacenes y minimercados a pocas cuadras, el Supermercado Bello Horizonte, el Club Bello Horizonte y, a media cuadra de la playa, El Chiringuito. Si llegás en ómnibus, el 711 te deja a 2 cuadras de las casas.",
+    "Es un lugar para caminar por la playa, ver el atardecer y disfrutar de la calma de la costa todo el año: en verano, con días largos de mar, y en temporada baja, como escapada de fin de semana con tu familia o tu mascota.",
+  ],
   // Distancias aproximadas en auto. TODO confirmar Atlántida, aeropuerto y Montevideo. Almacén vacío = no se muestra.
   distancias: [
     { icono: "Waves", lugar: "Playa", distancia: "Media cuadra" },
