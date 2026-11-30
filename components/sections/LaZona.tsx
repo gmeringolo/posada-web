@@ -23,6 +23,15 @@ export function LaZona() {
             />
           </div>
 
+          {/* Texto sobre el balneario: dos columnas alineadas con las tarjetas */}
+          {zona.texto.length > 0 && (
+            <div className="grid gap-3 text-muted sm:col-span-2 sm:grid-cols-2 sm:gap-4 lg:col-span-3 lg:gap-6">
+              {zona.texto.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </div>
+          )}
+
           {/* Cómo llegar: lado a lado en tablet, apilados en computadora */}
           <div className={`grid gap-4 sm:col-span-2 lg:col-span-1 ${zona.comoLlegar.omnibus ? "sm:grid-cols-2 lg:grid-cols-1" : ""}`}>
             <div className="aparecer rounded-2xl bg-primary-900 p-5 text-white">
@@ -75,14 +84,6 @@ export function LaZona() {
             </ul>
           </div>
         </div>
-
-        {zona.texto.length > 0 && (
-          <div className="mx-auto mt-8 max-w-3xl space-y-3 text-center text-[1.05rem] text-muted">
-            {zona.texto.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
-          </div>
-        )}
 
         {zona.queHacer.length > 0 && (
           <div className="mt-14">
