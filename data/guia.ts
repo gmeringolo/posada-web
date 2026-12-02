@@ -30,6 +30,12 @@ export const ingreso = {
     "Para estar atentos, contanos por WhatsApp tu horario aproximado de llegada.",
   ],
   estacionamiento: "Al frente del complejo, junto a la portera.",
+  // Pago (sin números de cuenta: se pasan por WhatsApp)
+  pago: [
+    "Para confirmar la reserva pedimos una seña del 50 % del total.",
+    "El saldo se paga el día del ingreso, en efectivo o por transferencia bancaria (pesos o dólares).",
+    "Pedinos los datos de la cuenta por WhatsApp y te los enviamos.",
+  ],
 };
 
 /** Pasos al irse (en orden). */

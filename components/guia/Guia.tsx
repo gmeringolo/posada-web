@@ -16,6 +16,7 @@ import {
   ShoppingCart,
   Star,
   UtensilsCrossed,
+  Wallet,
   Wifi,
   type LucideIcon,
 } from "lucide-react";
@@ -229,6 +230,16 @@ function Ingreso() {
         </p>
         {ingreso.texto.map((t) => (
           <p key={t} className="text-primary-900">
+            {t}
+          </p>
+        ))}
+      </Tarjeta>
+      <Tarjeta className="space-y-2">
+        <p className="flex items-center gap-2 font-bold text-primary-900">
+          <Wallet className="size-5 text-primary-600" aria-hidden="true" /> Pago
+        </p>
+        {ingreso.pago.map((t) => (
+          <p key={t} className="text-muted">
             {t}
           </p>
         ))}
