@@ -8,7 +8,7 @@
 
 import type { CasaId } from "./site";
 
-/** Wi-Fi de cada casa. Si `red` está vacío, la guía pide los datos por WhatsApp. */
+/** Wi-Fi de cada casa y red alternativa: completar `red` (nombre de la red) y `clave` (contraseña). */
 export const wifi: { casas: Record<CasaId, { red: string; clave: string }>; alternativa: { red: string; clave: string } } = {
   casas: {
     // TODO completar con la red y la contraseña de cada casa
@@ -37,6 +37,7 @@ export const salida: { titulo: string; texto: string }[] = [
   { titulo: "Basura", texto: "Tirá la basura en el contenedor de la esquina." },
   { titulo: "Cerrar la casa", texto: "Cerrá la casa con llave y con el candado." },
   { titulo: "Llave", texto: "Dejá la llave en la misma cajita donde la encontraste al llegar." },
+  { titulo: "Avisanos", texto: "Escribinos por WhatsApp cuando te retires, así sabemos que la casa quedó libre." },
 ];
 
 export const normas: { titulo: string; texto: string }[] = [
@@ -50,6 +51,10 @@ export const dudas: { pregunta: string; respuesta: string }[] = [
   { pregunta: "¿Dónde estaciono?", respuesta: "Al frente del complejo, junto a la portera." },
   { pregunta: "¿Hay sábanas y toallas?", respuesta: "No, las casas no incluyen sábanas ni toallas." },
   { pregunta: "¿A qué hora es la salida?", respuesta: "El check-out es a las 12 h." },
+  {
+    pregunta: "¿Qué hago si me quedo sin gas?",
+    respuesta: "Avisanos por WhatsApp que se terminó la garrafa y coordinamos para que te lleven una llena.",
+  },
 ];
 
 export type Lugar = {
@@ -90,4 +95,5 @@ export const dondeComer: Lugar[] = [
 /** Teléfonos útiles. */
 export const utiles: { nombre: string; detalle: string; telefono: string }[] = [
   { nombre: "Emergencias", detalle: "Policía, bomberos y ambulancia", telefono: "911" },
+  { nombre: "SAME 105", detalle: "Emergencia médica", telefono: "105" },
 ];

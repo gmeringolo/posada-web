@@ -230,3 +230,19 @@
   text-decoration: line-through;
 }
 
+/* Guía: hoja que sube desde abajo */
+@keyframes guia-subir {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes guia-aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.guia-hoja {
+  animation: guia-subir 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.guia-fondo {
+  animation: guia-aparecer 200ms ease-out;
+}
+

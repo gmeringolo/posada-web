@@ -1,17 +1,17 @@
 "use client";
 
 import {
+  ArrowLeft,
   Check,
-  ChevronLeft,
   CircleHelp,
   Copy,
   House,
   KeyRound,
-  LifeBuoy,
   LogOut,
   MapPin,
   Navigation,
   Phone,
+  Siren,
   ShieldCheck,
   ShoppingCart,
   Star,
@@ -19,7 +19,7 @@ import {
   Wifi,
   type LucideIcon,
 } from "lucide-react";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { casas, enlaces, negocio, type CasaId } from "@/data/site";
 import { dondeComer, dondeComprar, dudas, ingreso, normas, salida, utiles, wifi, type Lugar } from "@/data/guia";
 import { linkWhatsApp } from "@/lib/whatsapp";
@@ -38,7 +38,7 @@ const SECCIONES: { id: Seccion; titulo: string; boton: string; icono: LucideIcon
   { id: "dudas", titulo: "Dudas frecuentes", boton: "Dudas", icono: CircleHelp },
   { id: "comprar", titulo: "Dónde comprar", boton: "Comercios", icono: ShoppingCart },
   { id: "comer", titulo: "Dónde comer", boton: "Gastronomía", icono: UtensilsCrossed },
-  { id: "util", titulo: "Útil y emergencias", boton: "Útil y SOS", icono: LifeBuoy },
+  { id: "util", titulo: "Emergencias", boton: "SOS", icono: Siren },
 ];
 
 /* La sección abierta vive en el "#" de la dirección: así el botón Atrás del celular vuelve al menú. */
@@ -82,17 +82,18 @@ function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
     <div className="flex items-center justify-between gap-3 rounded-xl bg-sand p-3">
       <div className="min-w-0">
         <p className="text-xs text-muted">{etiqueta}</p>
-        <p className="truncate text-lg font-bold text-primary-900">{valor}</p>
+        <p className="truncate text-lg font-bold text-primary-900">{valor || "—"}</p>
       </div>
       <button
         type="button"
+        disabled={!valor}
         onClick={() => {
           navigator.clipboard?.writeText(valor).then(() => {
             setCopiado(true);
             setTimeout(() => setCopiado(false), 1800);
           });
         }}
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-600 px-3.5 py-2 text-sm font-bold text-white"
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-600 px-3.5 py-2 text-sm font-bold text-white disabled:opacity-40"
       >
         {copiado ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
         {copiado ? "Copiado" : "Copiar"}
@@ -226,18 +227,22 @@ function Ingreso() {
           </p>
         ))}
       </Tarjeta>
-      <BotonWhatsApp mensaje="Hola! Les aviso que mi horario aproximado de llegada es a las " ubicacion="guia-llegada">
-        Avisar mi horario de llegada
-      </BotonWhatsApp>
       <p className="px-1 text-sm text-muted">Estacionamiento: {ingreso.estacionamiento}</p>
+    </div>
+  );
+}
+
+function DatosRed({ red, clave }: { red: string; clave: string }) {
+  return (
+    <div className="space-y-2">
+      <Dato etiqueta="Red" valor={red} />
+      <Dato etiqueta="Contraseña" valor={clave} />
     </div>
   );
 }
 
 function WifiSeccion() {
   const [casa, setCasa] = useState<CasaId | null>(null);
-  const [alternativa, setAlternativa] = useState(false);
-  const datos = casa ? wifi.casas[casa] : null;
   return (
     <div className="space-y-3">
       <Tarjeta>
@@ -256,42 +261,16 @@ function WifiSeccion() {
             </button>
           ))}
         </div>
-      </Tarjeta>
-      {casa && datos && (
-        <Tarjeta className="space-y-2">
-          {datos.red ? (
-            <>
-              <Dato etiqueta="Red" valor={datos.red} />
-              {datos.clave && <Dato etiqueta="Contraseña" valor={datos.clave} />}
-            </>
-          ) : (
-            <BotonWhatsApp mensaje={`Hola! Estoy en la casa ${casas.find((c) => c.id === casa)?.nombre}, ¿me pasan los datos del Wi-Fi?`} ubicacion="guia-wifi">
-              Pedir los datos del Wi-Fi
-            </BotonWhatsApp>
-          )}
-        </Tarjeta>
-      )}
-      <Tarjeta className="bg-primary-50">
-        <p className="font-bold text-primary-900">¿No te podés conectar?</p>
-        <p className="mt-1 text-primary-900">Desenchufá el router unos segundos y volvé a enchufarlo. Si sigue sin andar, usá la red alternativa.</p>
-        {wifi.alternativa.red ? (
-          alternativa ? (
-            <div className="mt-3 space-y-2">
-              <Dato etiqueta="Red alternativa" valor={wifi.alternativa.red} />
-              {wifi.alternativa.clave && <Dato etiqueta="Contraseña" valor={wifi.alternativa.clave} />}
-            </div>
-          ) : (
-            <button type="button" onClick={() => setAlternativa(true)} className="mt-3 w-full rounded-xl bg-white px-4 py-2.5 font-semibold text-primary-700 ring-1 ring-primary-100">
-              Ver red alternativa
-            </button>
-          )
-        ) : (
+        {casa && (
           <div className="mt-3">
-            <BotonWhatsApp mensaje="Hola! No me puedo conectar al Wi-Fi, ¿me pasan la red alternativa?" ubicacion="guia-wifi-alternativa">
-              Pedir la red alternativa
-            </BotonWhatsApp>
+            <DatosRed {...wifi.casas[casa]} />
           </div>
         )}
+      </Tarjeta>
+      <Tarjeta>
+        <p className="font-bold text-primary-900">Red alternativa</p>
+        <p className="mt-1 mb-3 text-sm text-muted">Si no te podés conectar a la red de tu casa, usá esta.</p>
+        <DatosRed {...wifi.alternativa} />
       </Tarjeta>
     </div>
   );
@@ -311,15 +290,6 @@ function Util() {
           </a>
         </Tarjeta>
       ))}
-      <Tarjeta className="flex items-center justify-between gap-3">
-        <div>
-          <p className="font-bold text-primary-900">Posada Horizonte</p>
-          <p className="text-sm text-muted">{negocio.contacto}</p>
-        </div>
-        <a href={`tel:${negocio.telefonoInternacional}`} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-600 px-4 py-2 font-bold text-white">
-          <Phone className="size-4" aria-hidden="true" /> {negocio.telefonoVisible}
-        </a>
-      </Tarjeta>
     </div>
   );
 }
@@ -358,55 +328,96 @@ function Contenido({ id }: { id: Seccion }) {
 
 /* ------------------------------ Guía ------------------------------ */
 
-/** Guía para huéspedes, pensada para el celular: menú de botones y una sección por pantalla. */
+// true si la sección se abrió desde el menú (así "Volver" usa el Atrás del navegador y no suma historial)
+let abiertaDesdeMenu = false;
+
+function volver() {
+  if (abiertaDesdeMenu) {
+    abiertaDesdeMenu = false;
+    history.back();
+  } else {
+    history.replaceState(null, "", window.location.pathname);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }
+}
+
+/** Guía para huéspedes, pensada para el celular: menú de botones y cada sección en una hoja que sube desde abajo. */
 export function Guia() {
   const actual = useSyncExternalStore(suscribir, seccionActual, () => null);
   const seccion = SECCIONES.find((s) => s.id === actual);
 
+  // Con la hoja abierta, la página de atrás no se desplaza; Escape la cierra
+  useEffect(() => {
+    if (!seccion) return;
+    document.body.style.overflow = "hidden";
+    const tecla = (e: KeyboardEvent) => e.key === "Escape" && volver();
+    window.addEventListener("keydown", tecla);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", tecla);
+    };
+  }, [seccion]);
+
   return (
     <div className="min-h-dvh bg-sand">
-      <div className="mx-auto max-w-md pb-28">
-        {seccion ? (
-          <>
-            <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-primary-100 bg-sand/95 px-4 py-3 backdrop-blur">
-              <a href="#" className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 font-semibold text-primary-700 ring-1 ring-primary-100">
-                <ChevronLeft className="size-5" aria-hidden="true" /> Menú
-              </a>
-              <h1 className="font-sans text-xl font-bold text-primary-900">{seccion.titulo}</h1>
+      <main id="contenido" className="mx-auto max-w-md px-4 pt-4 pb-28">
+        <div className="relative overflow-hidden rounded-3xl">
+          <img src="/images/exterior/casas-colores-sm.webp" alt="" className="h-52 w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary-950/85 via-primary-950/40 to-primary-950/10" />
+          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center p-5 text-center">
+            <Logo variante="blanco" tamano="grande" />
+            <p className="mt-2 font-semibold tracking-wide text-white">Guía para huéspedes</p>
+          </div>
+        </div>
+        <h1 className="sr-only">Guía para huéspedes de Posada Horizonte</h1>
+        <nav className="mt-4 grid grid-cols-3 gap-3" aria-label="Secciones de la guía">
+          {SECCIONES.map(({ id, boton, icono: Icono }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={() => (abiertaDesdeMenu = true)}
+              className="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-white p-2 text-center text-sm font-semibold text-primary-900 shadow-card ring-1 ring-primary-100/70 active:bg-primary-50"
+            >
+              <Icono className="size-7 text-primary-600" strokeWidth={1.8} aria-hidden="true" />
+              {boton}
+            </a>
+          ))}
+        </nav>
+      </main>
+
+      {/* Sección abierta: hoja que sube desde abajo */}
+      {seccion && (
+        <div className="fixed inset-0 z-30">
+          <div className="guia-fondo absolute inset-0 bg-primary-950/45" onClick={volver} aria-hidden="true" />
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="guia-titulo"
+            className="guia-hoja absolute inset-x-0 bottom-0 mx-auto flex max-h-[92dvh] max-w-md flex-col rounded-t-3xl bg-sand shadow-soft"
+          >
+            <div className="mx-auto mt-2.5 h-1.5 w-12 shrink-0 rounded-full bg-primary-100" aria-hidden="true" />
+            <header className="flex shrink-0 items-center gap-2 px-3 pt-2 pb-3">
+              <button
+                type="button"
+                onClick={volver}
+                aria-label="Volver"
+                className="grid size-10 shrink-0 place-items-center rounded-full text-primary-700 hover:bg-primary-50"
+              >
+                <ArrowLeft className="size-6" aria-hidden="true" />
+              </button>
+              <h2 id="guia-titulo" className="font-sans text-xl font-bold text-primary-900">
+                {seccion.titulo}
+              </h2>
             </header>
-            <main id="contenido" className="px-4 pt-4">
+            <div className="overflow-y-auto overscroll-contain px-4 pb-28">
               <Contenido id={seccion.id} />
-            </main>
-          </>
-        ) : (
-          <main id="contenido" className="px-4 pt-4">
-            <div className="relative overflow-hidden rounded-3xl">
-              <img src="/images/exterior/casas-colores-sm.webp" alt="" className="h-52 w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-950/85 via-primary-950/40 to-primary-950/10" />
-              <div className="absolute inset-x-0 bottom-0 flex flex-col items-center p-5 text-center">
-                <Logo variante="blanco" tamano="grande" />
-                <p className="mt-2 font-semibold tracking-wide text-white">Guía para huéspedes</p>
-              </div>
             </div>
-            <h1 className="sr-only">Guía para huéspedes de Posada Horizonte</h1>
-            <nav className="mt-4 grid grid-cols-3 gap-3" aria-label="Secciones de la guía">
-              {SECCIONES.map(({ id, boton, icono: Icono }) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  className="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-white p-2 text-center text-sm font-semibold text-primary-900 shadow-card ring-1 ring-primary-100/70 active:bg-primary-50"
-                >
-                  <Icono className="size-7 text-primary-600" strokeWidth={1.8} aria-hidden="true" />
-                  {boton}
-                </a>
-              ))}
-            </nav>
-          </main>
-        )}
-      </div>
+          </section>
+        </div>
+      )}
 
       {/* WhatsApp siempre a mano */}
-      <div className="fixed inset-x-0 bottom-0 z-20 bg-gradient-to-t from-sand via-sand/90 to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="fixed inset-x-0 bottom-0 z-40 bg-gradient-to-t from-sand via-sand/90 to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-md">
           <BotonWhatsApp mensaje="Hola! Estoy alojado en la posada y tengo una consulta: " ubicacion="guia-fijo">
             Escribinos por WhatsApp
