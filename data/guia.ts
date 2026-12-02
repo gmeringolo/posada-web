@@ -62,15 +62,30 @@ export type Lugar = {
   maps?: string;
 };
 
-/** Dónde comprar. TODO sumar los links de Google Maps de cada lugar. */
+/**
+ * Dónde comprar y dónde comer, con el link de Google Maps de cada lugar.
+ * La guía los ordena sola por `metros` (del más cerca al más lejos).
+ * Distancias aproximadas caminando desde la posada (1 cuadra ≈ 100 m).
+ */
 export const dondeComprar: Lugar[] = [
-  { nombre: "Almacén Rey Lagarto", metros: 50, distancia: "Media cuadra" },
-  { nombre: "Minimercado Pedro", metros: 200, distancia: "2 cuadras" },
-  { nombre: "Supermercado Bello Horizonte", metros: 1000, distancia: "10 cuadras" },
+  { nombre: "Almacén Rey Lagarto", metros: 50, distancia: "Media cuadra", maps: "https://maps.app.goo.gl/R8sREPsTmqSC9mgR9" },
+  { nombre: "Minimercado Pedro", metros: 200, distancia: "2 cuadras", maps: "https://maps.app.goo.gl/jXGdi4MmbPgeR5Jx6" },
+  { nombre: "Barraca Bello Horizonte", metros: 770, distancia: "≈ 8 cuadras", maps: "https://maps.app.goo.gl/KvvLU6JSLgDANZvo7" },
+  { nombre: "Supermercado Bello Horizonte", metros: 1000, distancia: "10 cuadras", maps: "https://maps.app.goo.gl/bkpbbnWjbBKhxCCN9" },
+  { nombre: "Supermercado Express Costa Verde", metros: 1570, distancia: "≈ 16 cuadras", maps: "https://maps.app.goo.gl/BQP88vdtPGZMVXJ98" },
+  { nombre: "Farmacosta", metros: 1590, distancia: "≈ 16 cuadras", detalle: "Farmacia", maps: "https://maps.app.goo.gl/9BZmDPZDGYjCyWKf8" },
 ];
 
-/** Dónde comer. TODO sumar los lugares recomendados (nombre, distancia y link de Maps). */
-export const dondeComer: Lugar[] = [{ nombre: "El Chiringuito", metros: 50, distancia: "Media cuadra" }];
+export const dondeComer: Lugar[] = [
+  { nombre: "El Chiringuito", metros: 50, distancia: "Media cuadra", maps: "https://maps.app.goo.gl/1LSTNqqGgbf2Wf629" },
+  { nombre: "Club Social y Deportivo Costa Azul", metros: 970, distancia: "≈ 10 cuadras", maps: "https://maps.app.goo.gl/kWVgCsi3NeGvMEhv7" },
+  { nombre: "Bizcochos La Yoli", metros: 1440, distancia: "≈ 14 cuadras", maps: "https://maps.app.goo.gl/KSjouwMrf2qqRxJA6" },
+  { nombre: "El Crepúsculo", metros: 1500, distancia: "≈ 15 cuadras", maps: "https://maps.app.goo.gl/H8jGAeTSoKd9A75MA" },
+  { nombre: "Ricotta y Nuez", metros: 1800, distancia: "≈ 18 cuadras", maps: "https://maps.app.goo.gl/8NQJq7biHrXwmurW8" },
+  { nombre: "Artehelado", metros: 1815, distancia: "≈ 18 cuadras", maps: "https://maps.app.goo.gl/6UWms1ehhQZB1ZB19" },
+  { nombre: "Toto Panadería Artesanal", metros: 2360, distancia: "≈ 2,4 km", maps: "https://maps.app.goo.gl/CGRqAAbDnz5GMq1Q6" },
+  { nombre: "La Barra", metros: 3100, distancia: "≈ 3 km", maps: "https://maps.app.goo.gl/39qZDcWN7Jj74L4G6" },
+];
 
 /** Teléfonos útiles. */
 export const utiles: { nombre: string; detalle: string; telefono: string }[] = [
