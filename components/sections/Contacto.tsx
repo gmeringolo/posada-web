@@ -209,7 +209,7 @@ function Formulario() {
             <p role="alert" className="flex items-start gap-2 rounded-xl bg-accent-soft p-3 text-sm font-semibold text-primary-900 sm:col-span-2">
               <Info className="mt-0.5 size-5 shrink-0 text-accent-hover" aria-hidden="true" />
               {bloqueado
-                ? `Las estadías son de ${minimoNoches["1dorm"]} noches como mínimo. Por favor, elegí otras fechas para poder enviarnos tu consulta. (En temporada baja también tenemos una promo de 2 noches, de viernes a domingo o de sábado a lunes).`
+                ? `Las estadías son de ${minimoNoches["1dorm"]} noches como mínimo. Por favor, elegí otras fechas para poder enviarnos tu consulta.`
                 : `La casa de 2 dormitorios se alquila por estadías de ${minimoNoches.mostaza} noches o más. Para estas fechas te ofrecemos nuestras casas de 1 dormitorio.`}
             </p>
           )}
