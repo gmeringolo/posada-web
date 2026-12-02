@@ -42,7 +42,7 @@ export function Hero() {
             Bello Horizonte · Uruguay
           </p>
           <h1 className="text-[2.6rem] leading-[1.05] text-white sm:text-6xl lg:text-7xl">
-            Tu estadía a media cuadra del mar
+            Tu estadía a media cuadra de la playa
           </h1>
           <p className="mt-5 max-w-xl text-lg text-white/90 sm:text-xl">
             Alquiler temporal de casas totalmente equipadas para 4 personas con parrillero techado independiente.
