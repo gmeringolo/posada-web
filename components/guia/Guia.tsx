@@ -22,11 +22,9 @@ import {
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { casas, enlaces, negocio, type CasaId } from "@/data/site";
 import { dondeComer, dondeComprar, dudas, ingreso, normas, salida, utiles, wifi, type Lugar } from "@/data/guia";
-import { linkWhatsApp } from "@/lib/whatsapp";
-import { trackEvent } from "@/lib/analytics";
 import { Logo } from "@/components/ui/Logo";
 import { BotonWhatsAppFlotante } from "@/components/layout/BotonWhatsAppFlotante";
-import { WhatsAppIcon, InstagramIcon } from "@/components/ui/IconosMarca";
+import { FacebookIcon, InstagramIcon } from "@/components/ui/IconosMarca";
 
 type Seccion = "bienvenida" | "ingreso" | "wifi" | "salida" | "normas" | "dudas" | "comprar" | "comer" | "util";
 
@@ -176,15 +174,16 @@ function Bienvenida() {
             <InstagramIcon className="size-5" color="#1e5077" /> Instagram
           </a>
         )}
-        <a
-          href={linkWhatsApp("Hola! Estoy alojado en la posada y tengo una consulta: ")}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackEvent("whatsapp_click", { ubicacion: "guia-bienvenida" })}
-          className="flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-3 font-semibold text-primary-900 ring-1 ring-primary-100"
-        >
-          <WhatsAppIcon className="size-5" color="#0f7a41" /> WhatsApp
-        </a>
+        {enlaces.facebook && (
+          <a
+            href={enlaces.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-3 font-semibold text-primary-900 ring-1 ring-primary-100"
+          >
+            <FacebookIcon className="size-5" color="#1e5077" /> Facebook
+          </a>
+        )}
         {enlaces.escribirOpinionGoogle && (
           <a
             href={enlaces.escribirOpinionGoogle}
