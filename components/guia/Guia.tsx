@@ -409,7 +409,7 @@ export function Guia() {
         <div className="relative overflow-hidden rounded-3xl">
           <img src="/images/exterior/casas-colores-sm.webp" alt="" className="h-52 w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-primary-950/85 via-primary-950/25 to-primary-950/55" />
-          <Logo variante="blanco" tamano="grande" className="absolute top-4 left-4" />
+          <Logo variante="blanco" className="absolute top-4 left-1/2 -translate-x-1/2" />
           <p className="absolute inset-x-0 bottom-0 p-5 text-center text-[1.7rem] leading-tight font-bold text-white">Guía para huéspedes</p>
         </div>
         <h1 className="sr-only">Guía para huéspedes de Posada Horizonte</h1>
