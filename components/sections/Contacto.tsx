@@ -1,9 +1,11 @@
 "use client";
 
-import { CircleCheck, LoaderCircle, Send } from "lucide-react";
+import { CircleCheck, Info, LoaderCircle, Send } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { centrarEnPantalla } from "@/lib/centrar";
-import { enlaces } from "@/data/site";
+import { enlaces, minimoNoches, promos } from "@/data/site";
+import { noches } from "@/lib/fechas";
+import { promoQueAplica } from "@/lib/precio";
 import { trackEvent } from "@/lib/analytics";
 import {
   enviarFormularioNetlify,
@@ -60,6 +62,13 @@ function Formulario() {
   const [salida, setSalida] = useState(consulta.salida ?? "");
   const [personas, setPersonas] = useState(String(consulta.personas ?? 2));
   const [casa, setCasa] = useState(consulta.casa ?? "1 dormitorio");
+  // Estadía mínima según las fechas: menos de 3 noches no se puede (salvo la promo de fin de semana);
+  // menos de 15, solo casas de 1 dormitorio (la Mostaza pide 15 noches)
+  const n = entrada && salida && salida > entrada ? noches(entrada, salida) : 0;
+  const conPromo = n > 0 && !!promoQueAplica("1dorm", entrada, salida, promos);
+  const bloqueado = n > 0 && n < minimoNoches["1dorm"] && !conPromo;
+  const soloUnDormitorio = !bloqueado && n > 0 && n < minimoNoches.mostaza;
+  const casaElegida = soloUnDormitorio ? "1 dormitorio" : casa;
   const [mensaje, setMensaje] = useState(
     consulta.precio
       ? `Hola! Vi en la web un precio estimado de ${consulta.precio}. Quiero confirmar la disponibilidad.`
@@ -74,7 +83,7 @@ function Formulario() {
     try {
       await enviarFormularioNetlify(form);
       setEnvio("ok");
-      trackEvent("form_submit", { casa, personas });
+      trackEvent("form_submit", { casa: casaElegida, personas });
       form.reset();
       setEntrada("");
       setSalida("");
@@ -135,6 +144,7 @@ function Formulario() {
             </label>
             <input
               id="c-nombre"
+              disabled={bloqueado}
               name="nombre"
               required
               autoComplete="name"
@@ -148,6 +158,7 @@ function Formulario() {
             </label>
             <input
               id="c-tel"
+              disabled={bloqueado}
               name="telefono"
               type="tel"
               required
@@ -162,6 +173,7 @@ function Formulario() {
             </label>
             <input
               id="c-email"
+              disabled={bloqueado}
               name="email"
               type="email"
               autoComplete="email"
@@ -196,6 +208,14 @@ function Formulario() {
               onChange={(e) => setSalida(e.target.value)}
             />
           </div>
+          {(bloqueado || soloUnDormitorio) && (
+            <p role="alert" className="flex items-start gap-2 rounded-xl bg-accent-soft p-3 text-sm font-semibold text-primary-900 sm:col-span-2">
+              <Info className="mt-0.5 size-5 shrink-0 text-accent-hover" aria-hidden="true" />
+              {bloqueado
+                ? `La estadía mínima es de ${minimoNoches["1dorm"]} noches. Cambiá las fechas para continuar. (Solo con la promo de temporada baja se puede reservar 2 noches, de viernes a domingo o de sábado a lunes.)`
+                : `Para esas fechas está disponible la casa de 1 dormitorio. La casa de 2 dormitorios (Mostaza) tiene una estadía mínima de ${minimoNoches.mostaza} noches.`}
+            </p>
+          )}
           <div className="grid gap-4 sm:col-span-2 sm:grid-cols-[9.5rem_1fr]">
             <div>
               <label
@@ -206,6 +226,7 @@ function Formulario() {
               </label>
               <select
                 id="c-personas"
+              disabled={bloqueado}
                 name="personas"
                 className="campo"
                 value={personas}
@@ -222,13 +243,14 @@ function Formulario() {
                 {["1 dormitorio", "2 dormitorios"].map((v) => (
                   <label
                     key={v}
-                    className="flex cursor-pointer items-center gap-2 font-semibold text-primary-900"
+                    className={`flex items-center gap-2 font-semibold text-primary-900 ${bloqueado || (soloUnDormitorio && v === "2 dormitorios") ? "cursor-not-allowed opacity-45" : "cursor-pointer"}`}
                   >
                     <input
                       type="radio"
                       name="casa"
                       value={v}
-                      checked={casa === v}
+                      checked={casaElegida === v}
+                      disabled={bloqueado || (soloUnDormitorio && v === "2 dormitorios")}
                       onChange={() => setCasa(v)}
                       className="size-4 accent-primary-600"
                     />
@@ -244,6 +266,7 @@ function Formulario() {
             </label>
             <textarea
               id="c-mensaje"
+              disabled={bloqueado}
               name="mensaje"
               required
               rows={4}
@@ -263,7 +286,7 @@ function Formulario() {
           )}
           <button
             type="submit"
-            disabled={envio === "enviando"}
+            disabled={envio === "enviando" || bloqueado}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-600 px-6 py-3.5 font-bold text-white shadow-card transition hover:bg-primary-700 disabled:opacity-60 sm:col-span-2"
           >
             {envio === "enviando" ? (

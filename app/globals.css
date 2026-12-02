@@ -140,7 +140,7 @@
   }
 
   .campo {
-    @apply w-full rounded-xl border border-primary-100 bg-white px-4 py-3 text-base text-ink shadow-sm transition placeholder:text-muted/70 focus:border-primary-400 focus:ring-4 focus:ring-primary-100 focus:outline-none;
+    @apply w-full rounded-xl border border-primary-100 bg-white px-4 py-3 text-base text-ink shadow-sm transition placeholder:text-muted/70 focus:border-primary-400 focus:ring-4 focus:ring-primary-100 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .etiqueta {
