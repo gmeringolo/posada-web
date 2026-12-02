@@ -1,6 +1,7 @@
 import { negocio } from "@/data/site";
 
-/** Link de WhatsApp con un mensaje ya escrito. */
+/** Link de WhatsApp con un mensaje ya escrito (sin mensaje, abre el chat vacío). */
 export function linkWhatsApp(mensaje: string): string {
-  return `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+  const base = `https://wa.me/${negocio.whatsapp}`;
+  return mensaje ? `${base}?text=${encodeURIComponent(mensaje)}` : base;
 }
