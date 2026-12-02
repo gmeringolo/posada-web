@@ -6,7 +6,12 @@ import { trackEvent } from "@/lib/analytics";
 import { linkWhatsApp } from "@/lib/whatsapp";
 
 /** Botón flotante: solo el ícono de WhatsApp, relleno verde con reborde y teléfono en blanco. */
-export function BotonWhatsAppFlotante() {
+export function BotonWhatsAppFlotante({
+  className = "fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6",
+}: {
+  /** Posición del botón (por defecto, fijo abajo a la derecha de la pantalla). */
+  className?: string;
+} = {}) {
   return (
     <a
       href={linkWhatsApp(mensajeWhatsAppGeneral)}
@@ -14,7 +19,7 @@ export function BotonWhatsAppFlotante() {
       rel="noopener noreferrer"
       aria-label="Consultar por WhatsApp"
       onClick={() => trackEvent("whatsapp_click", { ubicacion: "flotante" })}
-      className="fixed right-4 bottom-4 z-40 drop-shadow-[0_2px_6px_rgb(0_0_0/0.3)] sm:right-6 sm:bottom-6"
+      className={`drop-shadow-[0_2px_6px_rgb(0_0_0/0.3)] ${className}`}
     >
       <svg viewBox="0 0 24 24" className="size-11" aria-hidden="true">
         {/* Relleno verde dentro del globo (el contorno blanco del ícono lo tapa por fuera) */}
