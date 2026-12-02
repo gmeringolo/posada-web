@@ -25,6 +25,7 @@ import { dondeComer, dondeComprar, dudas, ingreso, normas, salida, utiles, wifi,
 import { linkWhatsApp } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 import { Logo } from "@/components/ui/Logo";
+import { BotonWhatsAppFlotante } from "@/components/layout/BotonWhatsAppFlotante";
 import { WhatsAppIcon, InstagramIcon } from "@/components/ui/IconosMarca";
 
 type Seccion = "bienvenida" | "ingreso" | "wifi" | "salida" | "normas" | "dudas" | "comprar" | "comer" | "util";
@@ -102,21 +103,6 @@ function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
   );
 }
 
-function BotonWhatsApp({ mensaje, children, ubicacion }: { mensaje: string; children: ReactNode; ubicacion: string }) {
-  return (
-    <a
-      href={linkWhatsApp(mensaje)}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => trackEvent("whatsapp_click", { ubicacion })}
-      className="flex items-center justify-center gap-2 rounded-xl bg-whatsapp-dark px-4 py-3 font-bold text-white"
-    >
-      <WhatsAppIcon className="size-5" />
-      {children}
-    </a>
-  );
-}
-
 function ListaLugares({ lugares }: { lugares: Lugar[] }) {
   return (
     <div className="space-y-3">
@@ -147,40 +133,58 @@ function Bienvenida() {
   return (
     <div className="space-y-3">
       <Tarjeta>
-        <p className="text-muted">
-          ¡Qué bueno tenerte en {negocio.nombre}! Acá tenés todo lo que necesitás para tu estadía. Si te surge cualquier duda, escribinos por
-          WhatsApp y te respondemos a la brevedad.
+        <p className="font-bold text-primary-900">¡Hola! Soy {negocio.contacto}.</p>
+        <p className="mt-1 text-muted">
+          Te doy la bienvenida a {negocio.nombre}. Acá tenés todo lo que necesitás para tu estadía. Si te surge cualquier duda,
+          escribime por WhatsApp y te respondo a la brevedad.
         </p>
       </Tarjeta>
-      <Tarjeta>
-        <p className="text-xs text-muted">Dirección</p>
-        <p className="text-lg font-bold text-primary-900">{negocio.direccion}</p>
-        <p className="text-muted">
-          {negocio.localidad}, {negocio.departamento}
-        </p>
+      <Tarjeta className="overflow-hidden p-0">
+        <div className="p-4">
+          <p className="text-xs text-muted">Dirección</p>
+          <p className="text-lg font-bold text-primary-900">{negocio.direccion}</p>
+          <p className="text-muted">
+            {negocio.localidad}, {negocio.departamento}
+          </p>
+        </div>
+        <iframe
+          src={enlaces.mapaEmbed}
+          title="Ubicación de Posada Horizonte en el mapa"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="block h-48 w-full border-0"
+        />
+        <div className="p-3">
+          <a
+            href={enlaces.comoLlegar}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 py-3 font-bold text-white"
+          >
+            <Navigation className="size-5" aria-hidden="true" /> Cómo llegar
+          </a>
+        </div>
       </Tarjeta>
       <div className="grid grid-cols-2 gap-3">
-        <BotonWhatsApp mensaje="Hola! Estoy alojado en la posada y tengo una consulta: " ubicacion="guia-bienvenida">
-          WhatsApp
-        </BotonWhatsApp>
-        <a
-          href={enlaces.comoLlegar}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 py-3 font-bold text-white"
-        >
-          <Navigation className="size-5" aria-hidden="true" /> Cómo llegar
-        </a>
         {enlaces.instagram && (
           <a
             href={enlaces.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="col-span-2 flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 font-semibold text-primary-900 ring-1 ring-primary-100"
+            className="flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-3 font-semibold text-primary-900 ring-1 ring-primary-100"
           >
-            <InstagramIcon className="size-5" color="#1e5077" /> Seguinos en Instagram
+            <InstagramIcon className="size-5" color="#1e5077" /> Instagram
           </a>
         )}
+        <a
+          href={linkWhatsApp("Hola! Estoy alojado en la posada y tengo una consulta: ")}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent("whatsapp_click", { ubicacion: "guia-bienvenida" })}
+          className="flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-3 font-semibold text-primary-900 ring-1 ring-primary-100"
+        >
+          <WhatsAppIcon className="size-5" color="#0f7a41" /> WhatsApp
+        </a>
         {enlaces.escribirOpinionGoogle && (
           <a
             href={enlaces.escribirOpinionGoogle}
@@ -192,10 +196,13 @@ function Bienvenida() {
           </a>
         )}
       </div>
-      <Tarjeta className="flex items-center justify-between">
-        <span className="text-muted">Teléfono</span>
-        <a href={`tel:${negocio.telefonoInternacional}`} className="font-bold text-primary-900">
-          {negocio.telefonoVisible}
+      <Tarjeta className="flex items-center justify-between gap-3">
+        <div>
+          <p className="text-xs text-muted">Teléfono</p>
+          <p className="font-bold text-primary-900">{negocio.contacto}</p>
+        </div>
+        <a href={`tel:${negocio.telefonoInternacional}`} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-50 px-3.5 py-2 font-bold text-primary-700">
+          <Phone className="size-4" aria-hidden="true" /> {negocio.telefonoVisible}
         </a>
       </Tarjeta>
     </div>
@@ -360,7 +367,7 @@ export function Guia() {
 
   return (
     <div className="min-h-dvh bg-sand">
-      <main id="contenido" className="mx-auto max-w-md px-4 pt-4 pb-28">
+      <main id="contenido" className="mx-auto max-w-md px-4 pt-4 pb-20">
         <div className="relative overflow-hidden rounded-3xl">
           <img src="/images/exterior/casas-colores-sm.webp" alt="" className="h-52 w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-primary-950/85 via-primary-950/40 to-primary-950/10" />
@@ -409,21 +416,15 @@ export function Guia() {
                 {seccion.titulo}
               </h2>
             </header>
-            <div className="overflow-y-auto overscroll-contain px-4 pb-28">
+            <div className="overflow-y-auto overscroll-contain px-4 pb-20">
               <Contenido id={seccion.id} />
             </div>
           </section>
         </div>
       )}
 
-      {/* WhatsApp siempre a mano */}
-      <div className="fixed inset-x-0 bottom-0 z-40 bg-gradient-to-t from-sand via-sand/90 to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto max-w-md">
-          <BotonWhatsApp mensaje="Hola! Estoy alojado en la posada y tengo una consulta: " ubicacion="guia-fijo">
-            Escribinos por WhatsApp
-          </BotonWhatsApp>
-        </div>
-      </div>
+      {/* WhatsApp siempre a mano: el mismo botón flotante de la web */}
+      <BotonWhatsAppFlotante />
     </div>
   );
 }
