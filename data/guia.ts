@@ -82,14 +82,14 @@ export const dondeComprar: Lugar[] = [
 ];
 
 export const dondeComer: Lugar[] = [
-  { nombre: "El Chiringuito", metros: 50, distancia: "Media cuadra", maps: "https://maps.app.goo.gl/1LSTNqqGgbf2Wf629" },
-  { nombre: "Club Social y Deportivo Costa Azul", metros: 970, distancia: "≈ 10 cuadras", maps: "https://maps.app.goo.gl/kWVgCsi3NeGvMEhv7" },
-  { nombre: "Bizcochos La Yoli", metros: 1440, distancia: "≈ 14 cuadras", maps: "https://maps.app.goo.gl/KSjouwMrf2qqRxJA6" },
+  { nombre: "El Chiringuito", metros: 50, distancia: "Media cuadra", detalle: "Restaurante, delivery y take away", maps: "https://maps.app.goo.gl/1LSTNqqGgbf2Wf629" },
+  { nombre: "Club Social y Deportivo Costa Azul", metros: 970, distancia: "≈ 10 cuadras", detalle: "Restaurante", maps: "https://maps.app.goo.gl/kWVgCsi3NeGvMEhv7" },
+  { nombre: "Bizcochos La Yoli", metros: 1440, distancia: "≈ 14 cuadras", detalle: "Bizcochos", maps: "https://maps.app.goo.gl/KSjouwMrf2qqRxJA6" },
   { nombre: "El Crepúsculo", metros: 1500, distancia: "≈ 15 cuadras", maps: "https://maps.app.goo.gl/H8jGAeTSoKd9A75MA" },
-  { nombre: "Ricotta y Nuez", metros: 1800, distancia: "≈ 18 cuadras", maps: "https://maps.app.goo.gl/8NQJq7biHrXwmurW8" },
-  { nombre: "Artehelado", metros: 1815, distancia: "≈ 18 cuadras", maps: "https://maps.app.goo.gl/6UWms1ehhQZB1ZB19" },
-  { nombre: "Toto Panadería Artesanal", metros: 2360, distancia: "≈ 2,4 km", maps: "https://maps.app.goo.gl/CGRqAAbDnz5GMq1Q6" },
-  { nombre: "La Barra", metros: 3100, distancia: "≈ 3 km", maps: "https://maps.app.goo.gl/39qZDcWN7Jj74L4G6" },
+  { nombre: "Ricotta y Nuez", metros: 1800, distancia: "≈ 18 cuadras", detalle: "Fábrica de pastas", maps: "https://maps.app.goo.gl/8NQJq7biHrXwmurW8" },
+  { nombre: "Artehelado", metros: 1815, distancia: "≈ 18 cuadras", detalle: "Heladería", maps: "https://maps.app.goo.gl/6UWms1ehhQZB1ZB19" },
+  { nombre: "Toto Panadería Artesanal", metros: 2360, distancia: "≈ 2,4 km", detalle: "Panadería", maps: "https://maps.app.goo.gl/CGRqAAbDnz5GMq1Q6" },
+  { nombre: "La Barra", metros: 3100, distancia: "≈ 3 km", detalle: "Pizzería y delivery", maps: "https://maps.app.goo.gl/39qZDcWN7Jj74L4G6" },
 ];
 
 /** Teléfonos útiles. */
