@@ -2,6 +2,8 @@
 
 import {
   ArrowLeft,
+  Bus,
+  Car,
   Check,
   CircleHelp,
   Copy,
@@ -21,7 +23,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { casas, enlaces, negocio, type CasaId } from "@/data/site";
+import { casas, enlaces, negocio, zona, type CasaId } from "@/data/site";
 import { dondeComer, dondeComprar, dudas, ingreso, normas, salida, utiles, wifi, type Lugar } from "@/data/guia";
 import { Logo } from "@/components/ui/Logo";
 import { BotonWhatsAppFlotante } from "@/components/layout/BotonWhatsAppFlotante";
@@ -233,6 +235,32 @@ function Ingreso() {
             {t}
           </p>
         ))}
+      </Tarjeta>
+      <Tarjeta className="space-y-3">
+        <p className="font-bold text-primary-900">Cómo llegar</p>
+        <div>
+          <p className="flex items-center gap-2 font-semibold text-primary-900">
+            <Car className="size-5 text-primary-600" aria-hidden="true" /> En auto
+          </p>
+          <p className="mt-1 text-muted">{zona.comoLlegar.auto}</p>
+        </div>
+        {zona.comoLlegar.omnibus && (
+          <div>
+            <p className="flex items-center gap-2 font-semibold text-primary-900">
+              <Bus className="size-5 text-primary-600" aria-hidden="true" /> En bus
+            </p>
+            <p className="mt-1 text-muted">{zona.comoLlegar.omnibus}</p>
+          </div>
+        )}
+        <a href="/images/mapa-como-llegar.webp" target="_blank" rel="noopener noreferrer" className="block">
+          <img
+            src="/images/mapa-como-llegar.webp"
+            alt="Mapa de cómo llegar: desde la entrada de Bello Horizonte por Avenida 1 hasta la Rambla y Avenida 3, y desde la parada del 711 Costa Azul"
+            loading="lazy"
+            className="w-full rounded-xl ring-1 ring-primary-100"
+          />
+          <span className="mt-1 block text-center text-xs text-muted">Tocá el mapa para verlo más grande</span>
+        </a>
       </Tarjeta>
       <Tarjeta className="space-y-2">
         <p className="flex items-center gap-2 font-bold text-primary-900">
