@@ -8,9 +8,9 @@ const LINKS = [
   { href: "#casas", texto: "Casas" },
   { href: "#galeria", texto: "Galería" },
   { href: "#tarifas", texto: "Tarifas" },
-  { href: "#disponibilidad", texto: "Disponibilidad" },
   { href: "#zona", texto: "La zona" },
   { href: "#opiniones", texto: "Opiniones" },
+  { href: "#contacto", texto: "Contacto" },
 ];
 
 export function Navbar({ conOpiniones }: { conOpiniones: boolean }) {
@@ -29,7 +29,7 @@ export function Navbar({ conOpiniones }: { conOpiniones: boolean }) {
 
   // Resalta la sección visible
   useEffect(() => {
-    const ids = [...LINKS.map((l) => l.href.slice(1)), "contacto"];
+    const ids = [...LINKS.map((l) => l.href.slice(1)), "disponibilidad"];
     const secciones = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
@@ -91,13 +91,13 @@ export function Navbar({ conOpiniones }: { conOpiniones: boolean }) {
 
         <div className="flex items-center gap-2">
           <a
-            href="#contacto"
+            href="#disponibilidad"
             onClick={() => setAbierto(false)}
             className={`rounded-full px-4 py-2 text-sm font-bold shadow-card transition sm:px-5 sm:py-2.5 sm:text-[0.95rem] ${
               solido ? "bg-primary-600 text-white hover:bg-primary-700" : "bg-white text-primary-700 hover:bg-primary-50"
             }`}
           >
-            Contacto
+            Reservar
           </a>
           <button
             type="button"

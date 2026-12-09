@@ -540,8 +540,8 @@ export function Disponibilidad() {
         <TituloSeccion
           id="disp-titulo"
           etiqueta="Disponibilidad"
-          titulo="Consultá fechas y precios"
-          intro="Elegí tus fechas y te mostramos qué casas están libres y cuánto sale la estadía."
+          titulo="Reservá tu estadía"
+          intro="Elegí tus fechas, mirá qué casas están libres y cuánto sale, y pedí tu reserva."
         />
 
         <form
