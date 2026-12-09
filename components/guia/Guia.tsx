@@ -2,6 +2,7 @@
 
 import {
   ArrowLeft,
+  BedDouble,
   Bus,
   Car,
   Check,
@@ -214,6 +215,13 @@ function Bienvenida() {
 function Ingreso() {
   return (
     <div className="space-y-3">
+      <div role="note" className="flex items-start gap-3 rounded-2xl bg-accent p-4 text-ink shadow-card">
+        <BedDouble className="mt-0.5 size-6 shrink-0" aria-hidden="true" />
+        <div>
+          <p className="font-extrabold">Importante: traé sábanas y toallas</p>
+          <p className="mt-0.5 text-sm font-semibold">Las casas no incluyen ropa de cama ni toallas. ¡Que no se te olviden!</p>
+        </div>
+      </div>
       <Tarjeta className="divide-y divide-primary-100 p-0">
         {[
           ["Check-in", `Desde las ${ingreso.checkIn}`],
