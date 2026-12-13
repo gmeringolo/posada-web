@@ -322,8 +322,10 @@ function WifiSeccion() {
       </Tarjeta>
       <Tarjeta>
         <p className="font-bold text-primary-900">Red alternativa</p>
-        <p className="mt-1 mb-3 text-sm text-muted">Si no te podés conectar a la red de tu casa, usá esta.</p>
-        <DatosRed {...wifi.alternativa} />
+        <p className="mt-1 text-muted">
+          Si no podés conectarte a la red de la casa en la que estás hospedado, pedinos por WhatsApp el acceso a la red alternativa y te lo
+          enviamos.
+        </p>
       </Tarjeta>
     </div>
   );

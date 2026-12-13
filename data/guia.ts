@@ -8,8 +8,8 @@
 
 import type { CasaId } from "./site";
 
-/** Wi-Fi de cada casa y red alternativa: completar `red` (nombre de la red) y `clave` (contraseña). */
-export const wifi: { casas: Record<CasaId, { red: string; clave: string }>; alternativa: { red: string; clave: string } } = {
+/** Wi-Fi de cada casa: completar `red` (nombre de la red) y `clave` (contraseña). La red alternativa se pasa por WhatsApp. */
+export const wifi: { casas: Record<CasaId, { red: string; clave: string }> } = {
   casas: {
     // TODO completar con la red y la contraseña de cada casa
     roja: { red: "", clave: "" },
@@ -17,8 +17,6 @@ export const wifi: { casas: Record<CasaId, { red: string; clave: string }>; alte
     verde: { red: "", clave: "" },
     mostaza: { red: "", clave: "" },
   },
-  // Red alternativa, por si no se pueden conectar a la de su casa. TODO completar
-  alternativa: { red: "", clave: "" },
 };
 
 export const ingreso = {
