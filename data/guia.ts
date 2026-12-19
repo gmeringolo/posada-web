@@ -45,9 +45,31 @@ export const salida: { titulo: string; texto: string }[] = [
 ];
 
 export const normas: { titulo: string; texto: string }[] = [
-  { titulo: "Descanso", texto: "Respetemos el sueño de quienes se alojan en las otras casas: horario de silencio de 23 a 9 h." },
+  {
+    titulo: "Descanso y tranquilidad",
+    texto:
+      "Evitá ruidos fuertes y música alta que molesten a los demás huéspedes y a los vecinos. Horario de silencio de 23 a 9 h.",
+  },
   { titulo: "No fumar adentro", texto: "No se puede fumar dentro de las casas. Podés hacerlo afuera." },
+  {
+    titulo: "Cuando salgas",
+    texto: "Si no vas a estar en la casa, cerrá el postigón con llave y apagá el aire acondicionado.",
+  },
+  {
+    titulo: "Mesa del televisor",
+    texto: "No te apoyes ni pongas peso sobre la mesa que está debajo del televisor: no está hecha para soportarlo.",
+  },
+  {
+    titulo: "Polares y frazadas",
+    texto:
+      "Son para usar dentro de la casa. Por favor, no los saques afuera ni los pongas sobre el pasto o la arena.",
+  },
   { titulo: "Mascotas", texto: "Son bienvenidas. Las mascotas son responsabilidad de sus dueños." },
+  {
+    titulo: "Objetos de valor",
+    texto: "La posada no se responsabiliza por pérdidas o robos. Te recomendamos no dejar objetos de valor a la vista.",
+  },
+  { titulo: "Pago", texto: "El saldo de la estadía se abona al ingresar." },
 ];
 
 export const dudas: { pregunta: string; respuesta: string }[] = [
