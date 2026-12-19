@@ -11,11 +11,11 @@ import type { CasaId } from "./site";
 /** Wi-Fi de cada casa: completar `red` (nombre de la red) y `clave` (contraseña). La red alternativa se pasa por WhatsApp. */
 export const wifi: { casas: Record<CasaId, { red: string; clave: string }> } = {
   casas: {
-    // Para cargar la contraseña de cada casa, escribirla entre las comillas de `clave`
-    roja: { red: "Rojo", clave: "" },
-    azul: { red: "Azul", clave: "" },
-    verde: { red: "Verde", clave: "" },
-    mostaza: { red: "Posada Horizonte", clave: "" },
+    // Red de cada casa y su contraseña (la guía es pública: usar una clave que sea solo para el Wi-Fi)
+    roja: { red: "Rojo", clave: "16161616" },
+    azul: { red: "Azul", clave: "16161616" },
+    verde: { red: "Verde", clave: "16161616" },
+    mostaza: { red: "Posada Horizonte", clave: "16161616" },
   },
 };
 
