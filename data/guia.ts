@@ -15,7 +15,7 @@ export const wifi: { casas: Record<CasaId, { red: string; clave: string }> } = {
     roja: { red: "Rojo", clave: "16161616" },
     azul: { red: "Azul", clave: "16161616" },
     verde: { red: "Verde", clave: "16161616" },
-    mostaza: { red: "Posada Horizonte", clave: "16161616" },
+    mostaza: { red: "Posada horizonte", clave: "16161616" },
   },
 };
 
