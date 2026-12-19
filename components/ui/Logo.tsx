@@ -7,12 +7,12 @@ type Props = {
 
 /**
  * Logo original de Posada Horizonte (contenedor + "Posada Horizonte").
- * Imágenes en public/images/logo-azul.webp y logo-blanco.webp, hechas a partir del logo original.
+ * Imágenes en public/images/logo-2026-azul.webp y logo-2026-blanco.webp, hechas a partir del logo original.
  */
 export function Logo({ variante = "azul", tamano = "normal", className = "" }: Props) {
   return (
     <img
-      src={`/images/logo-${variante}.webp`}
+      src={`/images/logo-2026-${variante}.webp`}
       alt="Posada Horizonte"
       width={640}
       height={198}
