@@ -69,7 +69,11 @@ export const normas: { titulo: string; texto: string }[] = [
     titulo: "Objetos de valor",
     texto: "La posada no se responsabiliza por pérdidas o robos. Te recomendamos no dejar objetos de valor a la vista.",
   },
-  { titulo: "Pago", texto: "El saldo de la estadía se abona al ingresar." },
+  {
+    titulo: "Pago",
+    texto:
+      "El saldo de la estadía se abona al ingresar, por transferencia o en efectivo. Avisanos cómo vas a abonar para coordinar.",
+  },
 ];
 
 export const dudas: { pregunta: string; respuesta: string }[] = [
