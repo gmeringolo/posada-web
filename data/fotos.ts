@@ -26,12 +26,11 @@ export const filtrosGaleria: { id: "todas" | CategoriaFoto; nombre: string }[] =
 ];
 
 export const fotos: Foto[] = [
-  { src: "/images/exterior/fila-casas.webp", thumb: "/images/exterior/fila-casas-sm.webp", width: 1600, height: 1056, categoria: "exterior", ambiente: "exterior", alt: "Las casas roja, azul y verde rodeadas de jardín en Bello Horizonte" },
   { src: "/images/exterior/casa-verde-deck.webp", thumb: "/images/exterior/casa-verde-deck-sm.webp", width: 1600, height: 1056, categoria: "exterior", ambiente: "exterior", alt: "Casa verde con deck techado y flores en Bello Horizonte" },
-  { src: "/images/exterior/casa-verde-jardin.webp", thumb: "/images/exterior/casa-verde-jardin-sm.webp", width: 1600, height: 1056, categoria: "exterior", ambiente: "exterior", alt: "Casa verde y jardín con césped en Bello Horizonte" },
+  { src: "/images/exterior/casa-verde-jardin-sola.webp", thumb: "/images/exterior/casa-verde-jardin-sola-sm.webp", width: 850, height: 1056, categoria: "exterior", ambiente: "exterior", alt: "Casa verde y jardín con césped en Bello Horizonte" },
   { src: "/images/exterior/casa-roja-deck.webp", thumb: "/images/exterior/casa-roja-deck-sm.webp", width: 1600, height: 1056, categoria: "exterior", ambiente: "exterior", alt: "Casa roja con deck techado en Bello Horizonte" },
-  { src: "/images/exterior/casa-azul.webp", thumb: "/images/exterior/casa-azul-sm.webp", width: 1600, height: 1056, categoria: "exterior", ambiente: "exterior", alt: "Casa azul rodeada de vegetación en Bello Horizonte" },
-  { src: "/images/exterior/casa-azul-deck.webp", thumb: "/images/exterior/casa-azul-deck-sm.webp", width: 1600, height: 1056, categoria: "exterior", ambiente: "exterior", alt: "Deck techado de la casa azul en Bello Horizonte" },
+  { src: "/images/exterior/casa-azul-sola.webp", thumb: "/images/exterior/casa-azul-sola-sm.webp", width: 1030, height: 1056, categoria: "exterior", ambiente: "exterior", alt: "Casa azul rodeada de vegetación en Bello Horizonte" },
+  { src: "/images/exterior/casa-azul-deck-sola.webp", thumb: "/images/exterior/casa-azul-deck-sola-sm.webp", width: 1290, height: 1056, categoria: "exterior", ambiente: "exterior", alt: "Deck techado de la casa azul en Bello Horizonte" },
   { src: "/images/playa/bajada-playa.webp", thumb: "/images/playa/bajada-playa-sm.webp", width: 1072, height: 906, categoria: "exterior", ambiente: "playa", alt: "Bajada de madera entre los médanos hacia la playa" },
   { src: "/images/playa/playa-orilla.webp", thumb: "/images/playa/playa-orilla-sm.webp", width: 1072, height: 906, categoria: "exterior", ambiente: "playa", alt: "Orilla de la playa de Bello Horizonte con el mar azul" },
   { src: "/images/playa/playa-sombrilla.webp", thumb: "/images/playa/playa-sombrilla-sm.webp", width: 1072, height: 906, categoria: "exterior", ambiente: "playa", alt: "Sillas y sombrilla en la playa de Bello Horizonte" },

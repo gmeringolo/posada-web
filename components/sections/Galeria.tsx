@@ -95,7 +95,7 @@ export function Visor({ lista, indice, onCerrar, onCambiar }: { lista: Foto[]; i
 
 /** Fotos que se muestran en el mosaico cuando el filtro es "Todas" (las demás se ven en el visor). */
 const DESTACADAS = [
-  "/images/exterior/casa-azul-deck.webp",
+  "/images/exterior/casa-azul-deck-sola.webp",
   "/images/mostaza/barbacoa.webp",
   "/images/casas-1dorm/living-deck.webp",
   "/images/casas-1dorm/deck-mesa.webp",

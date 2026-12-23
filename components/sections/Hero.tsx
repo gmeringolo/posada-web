@@ -27,8 +27,8 @@ export function Hero() {
       <picture className="absolute inset-0 -z-10">
         <source media="(max-width: 767px)" srcSet="/images/hero-mobile.webp" />
         <img
-          src="/images/hero.webp"
-          alt="Casas roja, azul y verde con deck techado, a media cuadra de la playa en Bello Horizonte"
+          src="/images/hero-casa-verde.webp"
+          alt="Casa verde con deck techado y flores, a media cuadra de la playa en Bello Horizonte"
           className="size-full object-cover"
           fetchPriority="high"
           decoding="async"
