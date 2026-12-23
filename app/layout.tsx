@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     siteName: negocio.nombre,
     title: titulo,
     description: descripcion,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Casas roja, azul y verde de Posada Horizonte" }],
+    images: [{ url: "/og-casa-verde.jpg", width: 1200, height: 630, alt: "Casa verde con deck techado de Posada Horizonte" }],
   },
-  twitter: { card: "summary_large_image", title: titulo, description: descripcion, images: ["/og-image.jpg"] },
+  twitter: { card: "summary_large_image", title: titulo, description: descripcion, images: ["/og-casa-verde.jpg"] },
   formatDetection: { telephone: false },
 };
 
@@ -54,7 +54,7 @@ function DatosEstructurados() {
     name: negocio.nombre,
     url: negocio.url,
     telephone: negocio.telefonoInternacional,
-    image: [`${negocio.url}/og-image.jpg`, `${negocio.url}/images/hero.webp`],
+    image: [`${negocio.url}/og-casa-verde.jpg`, `${negocio.url}/images/hero-casa-verde.webp`],
     description: descripcion,
     address: {
       "@type": "PostalAddress",

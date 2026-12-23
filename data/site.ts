@@ -96,8 +96,8 @@ export const tiposDeCasa: Record<
     camas: ["Dormitorio: cama de 2 plazas (140 × 180)", "Living: cama marinera"],
     descripcion:
       "Casas independientes con cocina integrada, aire acondicionado y deck techado con parrillero propio.",
-    foto: "/images/exterior/casas-colores-sm.webp",
-    fotoAlt: "Casas roja, azul y verde con deck techado",
+    foto: "/images/exterior/casa-verde-deck-sm.webp",
+    fotoAlt: "Casa verde con deck techado y flores",
   },
   mostaza: {
     titulo: "Casa Mostaza",

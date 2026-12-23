@@ -109,7 +109,7 @@ export function Tarifas() {
           compacto
         />
         <div className="carrusel">
-          <Bloque tipo="1dorm" foto="/images/exterior/fila-casas-sm.webp" />
+          <Bloque tipo="1dorm" foto="/images/exterior/casa-roja-deck-sm.webp" />
           <Bloque tipo="mostaza" foto="/images/mostaza/barbacoa-ventanales-sm.webp" />
         </div>
         <p className="mt-3 text-center text-sm font-semibold text-primary-600 lg:hidden" aria-hidden="true">Deslizá para ver la casa Mostaza →</p>
