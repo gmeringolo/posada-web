@@ -128,6 +128,7 @@ export type PedidoReserva = {
   salida: ISODate;
   nombre: string;
   telefono: string;
+  email?: string;
   adultos: number;
   menores: number;
   mascotas: number;
@@ -148,8 +149,8 @@ export type ResultadoPedido =
  */
 export async function solicitarReserva(config: { url: string; anonKey: string }, p: PedidoReserva): Promise<ResultadoPedido> {
   if (!config.url || !config.anonKey) return { estado: "error" };
-  try {
-    const res = await fetch(`${config.url.replace(/\/$/, "")}/rest/v1/rpc/solicitar_reserva`, {
+  const llamar = (conEmail: boolean) =>
+    fetch(`${config.url.replace(/\/$/, "")}/rest/v1/rpc/solicitar_reserva`, {
       method: "POST",
       headers: {
         apikey: config.anonKey,
@@ -169,8 +170,17 @@ export async function solicitarReserva(config: { url: string; anonKey: string },
         p_precio_noche: p.precioNoche ?? null,
         p_total: p.total ?? null,
         p_comentarios: p.mensaje || null,
+        ...(conEmail ? { p_email: p.email || null } : {}),
       }),
     });
+  try {
+    let res = await llamar(Boolean(p.email));
+    // Si la base todavía no tiene la versión con email (supabase/email-confirmacion.sql sin ejecutar),
+    // la función no acepta p_email: se reintenta sin él para que la pre-reserva no se pierda.
+    if (!res.ok && p.email) {
+      const error = await res.clone().json().catch(() => null);
+      if (error?.code === "PGRST202") res = await llamar(false);
+    }
     if (res.ok) {
       const casa = await res.json();
       return typeof casa === "string" ? { estado: "ok", casa: casa as CasaId } : { estado: "error" };

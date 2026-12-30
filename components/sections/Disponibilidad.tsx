@@ -224,6 +224,7 @@ function FormularioReserva({
         salida,
         nombre: texto("nombre"),
         telefono: texto("telefono"),
+        email: texto("email"),
         adultos,
         menores,
         mascotas: Number(texto("mascotas")) || 0,
@@ -338,6 +339,24 @@ function FormularioReserva({
             Teléfono *
           </label>
           <input id="r-tel" name="telefono" type="tel" required autoComplete="tel" className="campo" placeholder="099 123 456" />
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="r-email" className="etiqueta">
+            Email *
+          </label>
+          <input
+            id="r-email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            className="campo"
+            placeholder="tu@email.com"
+            aria-describedby="r-email-ayuda"
+          />
+          <p id="r-email-ayuda" className="mt-1 text-xs text-muted">
+            Te enviamos el detalle de tu pedido.
+          </p>
         </div>
       </div>
       <div className="mt-3 grid grid-cols-3 gap-3">
