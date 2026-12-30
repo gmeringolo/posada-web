@@ -145,9 +145,10 @@ function html(p) {
     '<p style="margin:20px 0 0">En breve <b>' + DATOS.contacto + "</b> se va a poner en contacto con vos por WhatsApp para <b>confirmar la reserva</b> y enviarte el <b>número de cuenta para el pago de la seña</b> (50 % del total).</p>" +
     '<div style="margin:20px 0 0;padding:14px 16px;background:#fdf3e0;border-left:4px solid ' + DATOS.colorAcento + ';border-radius:8px">' +
     "<b>Importante:</b> las casas no cuentan con servicio de sábanas ni toallas. Acordate de traerlas.</div>" +
-    '<p style="margin:20px 0 0;font-size:14px;color:#5f6b76">📍 ' + DATOS.direccion + ' · <a href="' + DATOS.mapa + '" style="color:' + DATOS.colorPrincipal + '">Ver en el mapa</a><br>' +
-    '📖 <a href="' + DATOS.guia + '" style="color:' + DATOS.colorPrincipal + '">Guía para huéspedes</a><br>' +
-    '💬 WhatsApp <a href="' + DATOS.whatsappLink + '" style="color:' + DATOS.colorPrincipal + '">' + DATOS.whatsappVisible + "</a></p>" +
+    '<p style="margin:20px 0 0;font-size:14px;color:#5f6b76;line-height:1.7">' +
+    "<b>Dirección:</b> " + DATOS.direccion + ' · <a href="' + DATOS.mapa + '" style="color:' + DATOS.colorPrincipal + '">Ver en el mapa</a><br>' +
+    '<b>Guía para huéspedes:</b> <a href="' + DATOS.guia + '" style="color:' + DATOS.colorPrincipal + '">posadahorizonteuy.com/guia</a><br>' +
+    '<b>WhatsApp:</b> <a href="' + DATOS.whatsappLink + '" style="color:' + DATOS.colorPrincipal + '">' + DATOS.whatsappVisible + "</a></p>" +
     '<p style="margin:24px 0 0">¡Te esperamos!<br><b>' + DATOS.nombre + "</b></p>" +
     "</div></div>" +
     '<p style="max-width:560px;margin:12px auto 0;text-align:center;font-size:12px;color:#8a8f94">Recibiste este email porque pediste una reserva en <a href="' + DATOS.web + '" style="color:#8a8f94">posadahorizonteuy.com</a>.</p>' +
